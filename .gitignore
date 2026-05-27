@@ -1,0 +1,5 @@
+Requirements.md
+.venv
+config.py
+__pycache__
+*.log

@@ -235,7 +235,6 @@ def map_record(rec: dict, aux: AuxCache) -> dict:
 # ---------------------------------------------------------------------------
 # Lógica principal de sincronização
 # ---------------------------------------------------------------------------
-
 def fetch_source_data() -> dict:
     """Busca os dados do endpoint externo."""
     log.info("Buscando dados do endpoint: %s", ENDPOINT_URL)
@@ -266,6 +265,20 @@ def sync(session_token: str) -> None:
 
     for key, rec in source.items():
         id_linha = str(rec.get("id_linha", key)).strip()
+        numero_linha = str(rec.get("linha", "")).strip()
+
+        if len(numero_linha) != 11:
+            log.warning(
+                "Linha '%s' ignorada: telefone '%s' possui %d caracteres; esperado: 11.",
+                id_linha,
+                numero_linha,
+                len(numero_linha),
+            )
+            skipped += 1
+            continue
+
+        # Remove espaços externos do número antes de enviá-lo ao GLPI.
+        rec = {**rec, "linha": numero_linha}
 
         try:
             payload = map_record(rec, aux)

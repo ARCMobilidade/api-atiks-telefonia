@@ -14,6 +14,18 @@ ENDPOINT_URL = "https://SEU_ENDPOINT_AQUI/api/linhas"
 # Sem autenticação:           {}
 ENDPOINT_HEADERS = {}
 
+# URL base da API de consumo. O script acrescenta mesref=mm/YYYY em cada consulta.
+CONSUMPTION_FILES_URL = (
+    "https://portal.atiks.com.br/webcall/api/arquivo-movel/"
+    "?access_token=SEU_ACCESS_TOKEN&empresa=arc&usuario=api_arc"
+    "&central=1&new=1&return=json&action=getFile"
+)
+CONSUMPTION_FILES_HEADERS = ENDPOINT_HEADERS
+
+# Categoria de documentos do GLPI usada quando não for possível vincular
+# o arquivo a uma linha telefônica correspondente.
+CONSUMPTION_DOCUMENT_CATEGORY = "Contratos"
+
 # ---------------------------------------------------------------------------
 # GLPI
 # ---------------------------------------------------------------------------
